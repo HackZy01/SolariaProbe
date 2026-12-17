@@ -1,6 +1,6 @@
 Package: cc.local.solariaprobe
 Name: SolariaProbe
-Version: 0.2.0
+Version: 0.2.1
 Architecture: appletvos-arm64
 Description: Debug probe: dumps the full layer tree of every UIKit process to /var/tmp.
 Maintainer: you
