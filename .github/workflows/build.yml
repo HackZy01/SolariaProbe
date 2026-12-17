@@ -1,4 +1,4 @@
-name: Build tweak
+name: Build tweak (Linux)
 
 on:
   push:
@@ -11,38 +11,34 @@ permissions:
   contents: write   # needed to attach the .deb to a release on tag pushes
 
 env:
-  THEOS: ${{ github.workspace }}/theos
   # Folder containing the Makefile. "." if the tweak is at the repo root.
   PROJECT_DIR: "."
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install build tools
+      - name: Install dependencies
         run: |
-          brew install ldid dpkg xz make
-          echo "$(brew --prefix make)/libexec/gnubin" >> "$GITHUB_PATH"
+          sudo apt-get update
+          sudo apt-get install -y build-essential fakeroot rsync curl perl git libxml2 zstd xz-utils
 
-      - name: Install Theos
-        run: git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
-
-      - name: Show toolchain
+      - name: Install Theos (toolchain + iOS and tvOS SDKs)
         run: |
-          xcodebuild -version
-          xcrun --sdk appletvos --show-sdk-path
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          export THEOS="$HOME/theos"
+          export SHELL=/bin/bash
+          bash -c "$(curl -fsSL https://raw.githubusercontent.com/theos/theos/master/bin/install-theos)"
 
-      # UIScene/UIWindowScene need tvOS 13+, but the Makefile targets 7.0 and
-      # warnings are errors. Raise the deployment target in CI only.
-      - name: Raise deployment target to tvOS 13.0
-        working-directory: ${{ env.PROJECT_DIR }}
+      - name: Show what got installed
         run: |
-          sed -i.bak 's/latest:7\.0/latest:13.0/' Makefile
-          grep -n "^TARGET" Makefile
+          echo "--- SDKs ---";    ls "$THEOS/sdks" || true
+          echo "--- targets ---"; ls "$THEOS/makefiles/targets" || true
+          echo "--- toolchain ---"; ls "$THEOS/toolchain" || true
 
       - name: Build .deb
         working-directory: ${{ env.PROJECT_DIR }}
