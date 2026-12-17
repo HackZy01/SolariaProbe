@@ -17,7 +17,7 @@ static BOOL nameLooksGlassy(const char *n) {
 static void dumpClasses(void) {
     NSMutableString *out = [NSMutableString string];
     unsigned int count = 0;
-    Class *list = objc_copyClassList(&count);
+    __unsafe_unretained Class *list = objc_copyClassList(&count);
     for (unsigned int i = 0; i < count; i++) {
         const char *name = class_getName(list[i]);
         if (!nameLooksGlassy(name)) continue;
