@@ -1,18 +1,17 @@
-name: Build tweak
+name: Build tweak (macOS)
 
 on:
-  push:
-    branches: [main, master]
-    tags: ["v*"]
-  pull_request:
   workflow_dispatch:
+  # Uncomment to build on every push too:
+  # push:
+  #   branches: [main, master]
+  #   tags: ["v*"]
 
 permissions:
-  contents: write   # needed to attach the .deb to a release on tag pushes
+  contents: write
 
 env:
   THEOS: ${{ github.workspace }}/theos
-  # Folder containing the Makefile. "." if the tweak is at the repo root.
   PROJECT_DIR: "."
 
 jobs:
@@ -35,11 +34,12 @@ jobs:
         run: |
           xcodebuild -version
           xcrun --sdk appletvos --show-sdk-path
-          make --version | head -n 1
 
+      # The Makefile says tvOS 7.0, but UIScene/UIWindowScene need 13.0+.
+      # Overriding TARGET on the command line fixes the build without touching the Makefile.
       - name: Build .deb
         working-directory: ${{ env.PROJECT_DIR }}
-        run: make package FINALPACKAGE=1
+        run: make package FINALPACKAGE=1 TARGET="appletv:clang:latest:13.0"
 
       - name: Upload .deb
         uses: actions/upload-artifact@v4
