@@ -1,1 +1,1 @@
-{ Filter = { Executables = ( "PineBoard" ); }; }
+{ Filter = { Bundles = ( "com.apple.UIKitCore" ); }; }

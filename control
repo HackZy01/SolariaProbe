@@ -1,8 +1,8 @@
 Package: cc.local.solariaprobe
 Name: SolariaProbe
-Version: 0.1.0
+Version: 0.2.0
 Architecture: appletvos-arm64
-Description: Debug probe: dumps glass-related classes and the live view tree from PineBoard.
+Description: Debug probe: dumps the full layer tree of every UIKit process to /var/tmp.
 Maintainer: you
 Author: you
 Section: Tweaks
