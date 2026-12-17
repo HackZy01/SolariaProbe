@@ -1,0 +1,9 @@
+Package: cc.local.solariaprobe
+Name: SolariaProbe
+Version: 0.1.0
+Architecture: appletvos-arm64
+Description: Debug probe: dumps glass-related classes and the live view tree from PineBoard.
+Maintainer: you
+Author: you
+Section: Tweaks
+Depends: firmware (>= 26.0)
