@@ -1,4 +1,4 @@
-TARGET := appletv:clang:latest:7.0
+TARGET := appletv:clang:latest:13.0
 INSTALL_TARGET_PROCESSES = PineBoard
 
 include $(THEOS)/makefiles/common.mk
